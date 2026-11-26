@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prajjwal Dewangan | AI Engineer & RAG Specialist</title>
+  <meta name="description" content="Portfolio of Prajjwal Dewangan - AI Engineer specializing in production LLM applications, hybrid RAG pipelines, and scalable data systems.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#architecture" class="nav-link">Architecture</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme" title="Toggle theme">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+        <button id="open-resume-btn" class="btn btn-secondary" style="padding: 0.4rem 0.85rem; font-size: 0.82rem;">
+          <i class="fa-solid fa-file-lines"></i> Resume
+        </button>
+        <button class="mobile-menu-btn" id="mobile-toggle" aria-label="Open menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="status-badge">
+          <span class="status-dot"></span> Available for AI Engineer & LLM Roles
+        </div>
+
+        <h1 class="hero-name">Prajjwal Dewangan</h1>
+        <div class="hero-tagline">
+          AI Engineer <span class="tagline-slash">/</span> Hybrid RAG & Production LLM Systems
+        </div>
+
+        <p class="hero-intro">
+          I design and build production-grade <strong>LLM applications</strong>, <strong>hybrid retrieval (RAG)</strong> architectures, and end-to-end data workflows across complex structured and unstructured datasets. Currently engineering clinical decision support systems at <strong>Healthigrity</strong>, translating laboratory biomarker panels into deterministic risk classifications and patient-friendly health insights.
+        </p>
+
+        <div class="hero-links-bar" id="about">
+          <a href="https://github.com/PrajjwalDewangan" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <i class="fa-brands fa-github"></i> github.com/PrajjwalDewangan
+          </a>
+          <a href="https://www.linkedin.com/in/prajjwald1/" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <i class="fa-brands fa-linkedin"></i> linkedin.com/in/prajjwald1
+          </a>
+          <a href="mailto:prajjwald1@gmail.com" class="contact-link">
+            <i class="fa-solid fa-envelope"></i> prajjwald1@gmail.com
+          </a>
+          <a href="tel:+918839365275" class="contact-link">
+            <i class="fa-solid fa-phone"></i> +91-8839365275
+          </a>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            View Projects
+          </a>
+          <a href="#architecture" class="btn btn-secondary">
+            System Architecture
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            Get in Touch
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Metrics Row (Flat Minimalist Grid) -->
+    <div class="container">
+      <div class="metrics-row">
+        <div class="metric-item">
+          <div class="metric-val">13,800+</div>
+          <div class="metric-label">Chunks Indexed in Hybrid RAG</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">66.7%</div>
+          <div class="metric-label">Recall@5 (+11.1% via Query Expansion)</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">80%</div>
+          <div class="metric-label">Report Compilation Time Cut</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">100K+</div>
+          <div class="metric-label">Records Modelled in dbt & Snowflake</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section: RAG System Architecture (Technical Specification) -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="section-label">Architecture Specification</div>
+          <h2 class="section-heading">Production Hybrid RAG Pipeline</h2>
+          <p class="section-lead">
+            Engineering breakdown of the multi-stage retrieval, reranking, and continuous evaluation harness built to solve vocabulary mismatch and eliminate hallucinations over large domain corpora.
+          </p>
+        </div>
+
+        <!-- 5-Stage Specification List -->
+        <div class="architecture-spec">
+          <div class="spec-stage">
+            <div class="spec-stage-header">
+              <div class="spec-stage-title">
+                <span class="stage-num">01</span>
+                <span>Multi-Query Retrieval Expansion</span>
+              </div>
+              <span class="stage-badge">Recall@5: 55.6% &rarr; 66.7%</span>
+            </div>
+            <p class="spec-stage-desc">
+              Ancient and domain-specific corpora often suffer from vocabulary mismatch. Implemented zero-shot query reformulation using an LLM to generate 3 diverse search query variants, capturing multiple linguistic nuances and yielding an 11.1% absolute recall lift.
+            </p>
+            <div class="spec-tags">
+              <span class="spec-tag">Prompt Engineering</span>
+              <span class="spec-tag">Query Reformulation</span>
+              <span class="spec-tag">Synonym Expansion</span>
+            </div>
+          </div>
+
+          <div class="spec-stage">
+            <div class="spec-stage-header">
+              <div class="spec-stage-title">
+                <span class="stage-num">02</span>
+                <span>Concurrent Hybrid Retrieval (Dense + Sparse)</span>
+              </div>
+              <span class="stage-badge">ChromaDB + BM25</span>
+            </div>
+            <p class="spec-stage-desc">
+              Executes dual retrieval in parallel: Dense semantic vector search using ChromaDB (384-dimensional embeddings persisted with Git LFS) and Sparse lexical search using BM25. Dense search captures conceptual intent while BM25 guarantees precision for exact character names and technical terms.
+            </p>
+            <div class="spec-tags">
+              <span class="spec-tag">ChromaDB</span>
+              <span class="spec-tag">BM25</span>
+              <span class="spec-tag">Git LFS Storage</span>
+              <span class="spec-tag">13,800 Chunks</span>
+            </div>
+          </div>
+
+          <div class="spec-stage">
+            <div class="spec-stage-header">
+              <div class="spec-stage-title">
+                <span class="stage-num">03</span>
+                <span>Reciprocal Rank Fusion (RRF)</span>
+              </div>
+              <span class="stage-badge">k = 60 constant</span>
+            </div>
+            <p class="spec-stage-desc">
+              Merges raw candidate rankings from both retrieval systems without arbitrary score scale normalization bias. Evaluates combined rank using RRF score formula, surfacing chunks that demonstrate strong relevance across both lexical and semantic branches.
+            </p>
+            <div class="spec-tags">
+              <span class="spec-tag">Rank Fusion Algorithm</span>
+              <span class="spec-tag">Zero Normalization Bias</span>
+              <span class="spec-tag">Candidate Pool: ~35 Chunks</span>
+            </div>
+          </div>
+
+          <div class="spec-stage">
+            <div class="spec-stage-header">
+              <div class="spec-stage-title">
+                <span class="stage-num">04</span>
+                <span>Cross-Encoder Deep Reranking</span>
+              </div>
+              <span class="stage-badge">Transformer Cross-Attention</span>
+            </div>
+            <p class="spec-stage-desc">
+              Passes the fused candidate pool through a dedicated cross-encoder transformer model. Full cross-attention between user query and document text eliminates false positives and isolates the top-5 highest-relevance contexts for prompt injection.
+            </p>
+            <div class="spec-tags">
+              <span class="spec-tag">Cross-Encoder</span>
+              <span class="spec-tag">Cross-Attention</span>
+              <span class="spec-tag">Top-5 Context Selection</span>
+            </div>
+          </div>
+
+          <div class="spec-stage">
+            <div class="spec-stage-header">
+              <div class="spec-stage-title">
+                <span class="stage-num">05</span>
+                <span>Dual LLM-as-a-Judge Evaluation Harness</span>
+              </div>
+              <span class="stage-badge">eval_retrieval.py &bull; eval_generation.py</span>
+            </div>
+            <p class="spec-stage-desc">
+              Created automated continuous evaluation pipelines to systematically score generation quality. Measures exact retrieval recall alongside Faithfulness (verifying grounding against retrieved source chunks) and Answer Relevance, successfully detecting and resolving hallucinated generation.
+            </p>
+            <div class="spec-tags">
+              <span class="spec-tag">LLM-as-a-Judge</span>
+              <span class="spec-tag">Faithfulness Scoring</span>
+              <span class="spec-tag">Hallucination Prevention</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terminal / Interactive Test Bench Block -->
+        <div class="terminal-block">
+          <div class="terminal-header">
+            <span><i class="fa-solid fa-terminal"></i> RAG Pipeline Test Bench Simulation</span>
+            <span>Llama-3.1-8B-Instant &bull; Groq Engine</span>
+          </div>
+          <div class="terminal-body">
+            <div class="sim-selectors">
+              <button class="sim-btn active" data-sim="0">Query 1: Dice Game Fallout</button>
+              <button class="sim-btn" data-sim="1">Query 2: Chakravyuha Breach Tactics</button>
+              <button class="sim-btn" data-sim="2">Query 3: Vidura's Ethical Counsel</button>
+            </div>
+
+            <div class="sim-output" id="sim-output-box">
+              <div class="sim-row">
+                <span class="sim-k">Query Variants:</span>
+                <span class="sim-v" id="sim-variants">"Dyut Sabha gambling consequences", "Yudhishthira stakes in dice game", "Draupadi humiliation council consequences"</span>
+              </div>
+              <div class="sim-row">
+                <span class="sim-k">Candidate Pool:</span>
+                <span class="sim-v" id="sim-pool">Dense ChromaDB (20) + Sparse BM25 (20) &rarr; 34 unique merged candidate chunks</span>
+              </div>
+              <div class="sim-row">
+                <span class="sim-k">Rerank Top-1:</span>
+                <span class="sim-v" id="sim-top1">Sabha Parva Ch. 65-68 (Cross-Encoder score: 0.942)</span>
+              </div>
+              <div class="sim-row">
+                <span class="sim-k">Generation:</span>
+                <span class="sim-v" id="sim-gen">Synthesized grounded response with precise parva citations and zero medical/historical hallucination.</span>
+              </div>
+              <div class="sim-row sim-eval-row">
+                <span class="sim-k">Judge Scores:</span>
+                <span class="sim-v sim-eval-highlight" id="sim-eval">Faithfulness: 0.96 / 1.0 &bull; Answer Relevance: 0.94 / 1.0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Featured Projects (Clean Grounded Editorial Entries) -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="section-label">Engineering Portfolio</div>
+          <h2 class="section-heading">Featured Projects</h2>
+          <p class="section-lead">
+            Production-grade systems highlighting advanced RAG implementations, natural language data systems, and deterministic clinical AI.
+          </p>
+        </div>
+
+        <!-- Project 1: Mahabharata RAG -->
+        <article class="project-entry">
+          <div class="project-meta-row">
+            <h3 class="project-title">Mahabharata Hybrid RAG Chatbot</h3>
+            <span class="project-date">Jun 2026 – Jul 2026</span>
+          </div>
+          <p class="project-summary">
+            A conversational Q&A system built to query the complete 18-parva historical epic (13,800+ chunks) with natural language. Solved ancient linguistic mismatch using hybrid dense and sparse search, boosted with query reformulation and an automated evaluation pipeline.
+          </p>
+          <ul class="project-list">
+            <li>
+              <strong>Hybrid Retrieval Engine:</strong> Fuses dense semantic vector search (ChromaDB, Git LFS) with sparse lexical search (BM25) via Reciprocal Rank Fusion (RRF), further refined using a cross-encoder reranker.
+            </li>
+            <li>
+              <strong>Dual Evaluation Harness:</strong> Engineered custom benchmarks (<code>eval_retrieval.py</code> & <code>eval_generation.py</code>) utilizing LLM-as-a-judge to rigorously evaluate faithfulness and answer relevance, pinpointing and eliminating hallucinated responses.
+            </li>
+            <li>
+              <strong>Query Expansion:</strong> Integrated automated multi-query reformulation, elevating <strong>Recall@5 from 55.6% to 66.7%</strong>.
+            </li>
+            <li>
+              <strong>Production Deployment:</strong> Implemented history-aware prompting for Llama-3.1-8B-Instant (Groq/Ollama), packaged as a FastAPI microservice containerized with Docker on Hugging Face Spaces.
+            </li>
+          </ul>
+          <div class="project-footer">
+            <div class="tech-tags">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">ChromaDB</span>
+              <span class="tech-tag">BM25</span>
+              <span class="tech-tag">Reciprocal Rank Fusion</span>
+              <span class="tech-tag">Cross-Encoder</span>
+              <span class="tech-tag">LLM-as-a-Judge</span>
+              <span class="tech-tag">FastAPI</span>
+              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">Hugging Face</span>
+            </div>
+            <a href="https://github.com/PrajjwalDewangan/mahabharata-rag" target="_blank" rel="noopener noreferrer" class="project-link">
+              <i class="fa-brands fa-github"></i> github.com/PrajjwalDewangan/mahabharata-rag &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2: Conversational BI Data Pipeline -->
+        <article class="project-entry">
+          <div class="project-meta-row">
+            <h3 class="project-title">Conversational BI Data Pipeline & Cortex Analyst</h3>
+            <span class="project-date">Apr 2026 – Jun 2026</span>
+          </div>
+          <p class="project-summary">
+            Modern analytics engineering pipeline transforming ~100K raw e-commerce transactional records into conversational business intelligence using Snowflake Cortex Analyst.
+          </p>
+          <ul class="project-list">
+            <li>
+              <strong>Dimensional Modeling:</strong> Engineered Snowflake + dbt multi-layer data transformations (staging &rarr; intermediate &rarr; marts) modeling ~100K Olist e-commerce records.
+            </li>
+            <li>
+              <strong>Semantic Natural Language-to-SQL:</strong> Designed a Snowflake Cortex Analyst semantic model enabling business stakeholders to query revenue and product performance KPIs directly in plain English.
+            </li>
+            <li>
+              <strong>Interactive Streamlit Application:</strong> Built a two-tab web interface featuring conversational natural language querying alongside an interactive visual KPI analytics dashboard.
+            </li>
+          </ul>
+          <div class="project-footer">
+            <div class="tech-tags">
+              <span class="tech-tag">Snowflake</span>
+              <span class="tech-tag">dbt</span>
+              <span class="tech-tag">Cortex Analyst</span>
+              <span class="tech-tag">Streamlit</span>
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">SQL</span>
+              <span class="tech-tag">Data Modeling</span>
+            </div>
+            <a href="https://github.com/PrajjwalDewangan/olist-ecommerce-analytics" target="_blank" rel="noopener noreferrer" class="project-link">
+              <i class="fa-brands fa-github"></i> github.com/PrajjwalDewangan/olist-ecommerce-analytics &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3: Clinical Biomarker Decision Support System -->
+        <article class="project-entry">
+          <div class="project-meta-row">
+            <h3 class="project-title">Clinical Biomarker Interpretation & Deterministic LLM System</h3>
+            <span class="project-date">Aug 2026 – Present</span>
+          </div>
+          <p class="project-summary">
+            Clinical decision support algorithms and deterministic LLM evaluation developed at Healthigrity to translate complex laboratory results into accurate, patient-ready insights.
+          </p>
+          <ul class="project-list">
+            <li>
+              <strong>Biomarker Interpretation Logic:</strong> Authored Python-based clinical logic across multi-analyte laboratory panels (cardiac, lipid, thyroid, electrolyte, metabolic).
+            </li>
+            <li>
+              <strong>Pattern Recognition:</strong> Created parameter thresholds, severity classification tiers, and panel-level pattern recognition engines for deterministic clinical scoring.
+            </li>
+            <li>
+              <strong>Faithful Patient Summaries:</strong> Integrated LLMs to generate structured, compassionate patient summaries with strict adherence to clinical guidelines, eliminating medical hallucination risks.
+            </li>
+          </ul>
+          <div class="project-footer">
+            <div class="tech-tags">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Clinical AI</span>
+              <span class="tech-tag">LLM Evaluation</span>
+              <span class="tech-tag">Biomarker Classification</span>
+              <span class="tech-tag">FastAPI</span>
+            </div>
+            <a href="#experience" class="project-link">
+              <i class="fa-solid fa-briefcase"></i> View Healthigrity Experience &rarr;
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section: Professional Experience -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="section-label">Work History</div>
+          <h2 class="section-heading">Professional Experience</h2>
+          <p class="section-lead">
+            Hands-on machine learning engineering, LLM systems, and analytics across healthcare and programmatic advertising.
+          </p>
+        </div>
+
+        <!-- Experience 1: Healthigrity -->
+        <div class="experience-entry">
+          <div class="exp-header">
+            <h3 class="exp-role">AI/ML Engineer Intern</h3>
+            <span class="exp-date">Aug 2026 – Present</span>
+          </div>
+          <div class="exp-company">Healthigrity &bull; Healthcare AI Systems</div>
+          <ul class="exp-bullets">
+            <li>
+              Developed Python-based clinical interpretation logic for laboratory biomarkers, covering individual parameter analysis, severity classification, and panel-level pattern recognition.
+            </li>
+            <li>
+              Integrated and evaluated LLMs to generate structured, patient-friendly health insights from deterministic clinical outputs, ensuring accuracy, clinical consistency, and adherence to predefined rules.
+            </li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">LLM Evaluation</span>
+            <span class="tech-tag">Biomarkers</span>
+            <span class="tech-tag">Clinical AI Logic</span>
+            <span class="tech-tag">Rule Engines</span>
+          </div>
+        </div>
+
+        <!-- Experience 2: MiQ Digital -->
+        <div class="experience-entry">
+          <div class="exp-header">
+            <h3 class="exp-role">Data Analyst Intern</h3>
+            <span class="exp-date">Jan 2024 – Jul 2024</span>
+          </div>
+          <div class="exp-company">MiQ Digital &bull; Bengaluru, India</div>
+          <ul class="exp-bullets">
+            <li>
+              Analysed <strong>30+ programmatic ad campaigns</strong> using SQL and Python to track CTR and VCR KPIs across cross-functional teams.
+            </li>
+            <li>
+              Reduced reporting delays by <strong>50%</strong> by automating a biweekly ETL workflow with Python and the Slack API.
+            </li>
+            <li>
+              Cut report creation time from <strong>10 to 2 hours (80%)</strong> by automating PowerPoint generation using python-pptx.
+            </li>
+            <li>
+              Drove a <strong>15% lift in store visits</strong> by refining campaign targeting through behavioural and geographic audience segmentation.
+            </li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">SQL</span>
+            <span class="tech-tag">ETL Automation</span>
+            <span class="tech-tag">Slack API</span>
+            <span class="tech-tag">python-pptx</span>
+            <span class="tech-tag">Audience Analytics</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Technical Skills (Structured Minimalist Grid) -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="section-label">Capabilities</div>
+          <h2 class="section-heading">Technical Skills</h2>
+          <p class="section-lead">
+            Languages, retrieval engines, AI evaluation frameworks, and cloud infrastructure used in production environments.
+          </p>
+        </div>
+
+        <div class="skills-structured-grid">
+          <div>
+            <h4 class="skill-group-title"><i class="fa-solid fa-brain"></i> AI & LLMs</h4>
+            <div class="skill-list">
+              <span class="skill-item">RAG Pipelines</span>
+              <span class="skill-item">Prompt Engineering</span>
+              <span class="skill-item">LLM Evaluation (LLM-as-a-Judge)</span>
+              <span class="skill-item">Generative AI</span>
+              <span class="skill-item">Query Expansion</span>
+              <span class="skill-item">History-Aware Prompts</span>
+              <span class="skill-item">Llama 3.1 & Open-Weight LLMs</span>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="skill-group-title"><i class="fa-solid fa-magnifying-glass"></i> Retrieval & AI Systems</h4>
+            <div class="skill-list">
+              <span class="skill-item">Embeddings</span>
+              <span class="skill-item">Vector Search</span>
+              <span class="skill-item">ChromaDB</span>
+              <span class="skill-item">BM25 Sparse Search</span>
+              <span class="skill-item">Hybrid Retrieval</span>
+              <span class="skill-item">Reciprocal Rank Fusion (RRF)</span>
+              <span class="skill-item">Cross-Encoder Reranking</span>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="skill-group-title"><i class="fa-solid fa-server"></i> Backend & APIs</h4>
+            <div class="skill-list">
+              <span class="skill-item">FastAPI</span>
+              <span class="skill-item">REST APIs</span>
+              <span class="skill-item">API Integration</span>
+              <span class="skill-item">Streamlit</span>
+              <span class="skill-item">Groq API</span>
+              <span class="skill-item">Ollama API</span>
+              <span class="skill-item">Microservices</span>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="skill-group-title"><i class="fa-solid fa-cloud"></i> Data & Infrastructure</h4>
+            <div class="skill-list">
+              <span class="skill-item">Snowflake</span>
+              <span class="skill-item">dbt (Data Build Tool)</span>
+              <span class="skill-item">Snowflake Cortex Analyst</span>
+              <span class="skill-item">PySpark</span>
+              <span class="skill-item">Databricks</span>
+              <span class="skill-item">Docker</span>
+              <span class="skill-item">ETL Pipelines</span>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="skill-group-title"><i class="fa-solid fa-code"></i> Programming Languages</h4>
+            <div class="skill-list">
+              <span class="skill-item">Python (Advanced)</span>
+              <span class="skill-item">SQL (Complex Analytical Queries)</span>
+              <span class="skill-item">Bash / Shell</span>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="skill-group-title"><i class="fa-solid fa-toolbox"></i> Development Tools</h4>
+            <div class="skill-list">
+              <span class="skill-item">Git & GitHub</span>
+              <span class="skill-item">Hugging Face Spaces</span>
+              <span class="skill-item">Git LFS</span>
+              <span class="skill-item">Linux / Ubuntu</span>
+              <span class="skill-item">VS Code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Education & Certifications -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="section-label">Academic Background</div>
+          <h2 class="section-heading">Education & Certifications</h2>
+        </div>
+
+        <div class="edu-grid">
+          <div>
+            <h3 class="edu-column-title">Formal Education</h3>
+            <div class="edu-item">
+              <div class="edu-title">Symbiosis Institute of Technology, Pune</div>
+              <div class="edu-sub">B.Tech. in Information Technology (Honors in AI & ML)</div>
+              <div class="edu-meta">2020 – 2024 &bull; <strong class="gpa-badge">GPA: 7.89 / 10</strong></div>
+              <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 0.5rem;">
+                Specialization in Artificial Intelligence, Machine Learning algorithms, Data Structures, Advanced Database Systems, and Distributed Computing.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="edu-column-title">Certifications</h3>
+            <div class="edu-item">
+              <div class="edu-title">Claude Partner Network Learning Path</div>
+              <div class="edu-sub">Anthropic</div>
+              <div class="edu-meta">Issued: Jun 2026 &bull; Verified</div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-title">Machine Learning Specialization</div>
+              <div class="edu-sub">Coursera & DeepLearning.AI</div>
+              <div class="edu-meta">Completed: Mar 2025 – Apr 2025 &bull; Verified</div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-title">Mathematics for Machine Learning</div>
+              <div class="edu-sub">Coursera</div>
+              <div class="edu-meta">Completed: Mar 2025 – Apr 2025 &bull; Verified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Contact -->
+    <section class="section" id="contact" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="section-label">Contact</div>
+          <h2 class="section-heading">Get in Touch</h2>
+          <p class="section-lead">
+            Available for AI Engineer, LLM Systems, and RAG Pipeline roles. Reach out directly or send a message below.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <div>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">
+              Whether you are looking to build robust production RAG architectures, establish deterministic LLM evaluation harnesses, or scale your AI engineering workflows, feel free to connect directly.
+            </p>
+
+            <div class="contact-channels-list">
+              <a href="mailto:prajjwald1@gmail.com" class="channel-row" id="copy-email-btn">
+                <i class="fa-solid fa-envelope"></i>
+                <span>prajjwald1@gmail.com</span>
+              </a>
+              <a href="tel:+918839365275" class="channel-row" id="copy-phone-btn">
+                <i class="fa-solid fa-phone"></i>
+                <span>+91-8839365275</span>
+              </a>
+              <a href="https://www.linkedin.com/in/prajjwald1/" target="_blank" rel="noopener noreferrer" class="channel-row">
+                <i class="fa-brands fa-linkedin-in"></i>
+                <span>linkedin.com/in/prajjwald1</span>
+              </a>
+              <a href="https://github.com/PrajjwalDewangan" target="_blank" rel="noopener noreferrer" class="channel-row">
+                <i class="fa-brands fa-github"></i>
+                <span>github.com/PrajjwalDewangan</span>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <form class="contact-form" id="contact-form">
+              <div class="form-group">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+              </div>
+              <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" class="form-control" placeholder="your.email@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="subject" class="form-label">Subject</label>
+                <input type="text" id="subject" class="form-control" placeholder="AI Engineer Role / Project Collaboration" required>
+              </div>
+              <div class="form-group">
+                <label for="message" class="form-label">Message</label>
+                <textarea id="message" class="form-control" placeholder="Hi Prajjwal, I'd like to discuss..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="align-self: flex-start;">
+                Send Message via Email
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        &copy; 2026 <strong>Prajjwal Dewangan</strong> &bull; AI Engineer
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/PrajjwalDewangan" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <a href="https://www.linkedin.com/in/prajjwald1/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        <a href="mailto:prajjwald1@gmail.com" class="footer-link">Email</a>
+        <a href="#hero" class="footer-link">Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Resume Modal -->
+  <div class="modal-overlay" id="resume-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 style="font-size: 1.05rem; margin: 0; font-weight: 700;">Prajjwal Dewangan — Resume</h3>
+        <button class="modal-close-btn" id="close-resume-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="resume-paper">
+          <h1>PRAJJWAL DEWANGAN</h1>
+          <div class="resume-contact-bar">
+            +91-8839365275 &bull; <a href="mailto:prajjwald1@gmail.com" style="color: #2563eb; text-decoration: none;">prajjwald1@gmail.com</a> &bull; 
+            <a href="https://www.linkedin.com/in/prajjwald1/" target="_blank" style="color: #2563eb; text-decoration: none;">LinkedIn</a> &bull; 
+            <a href="https://github.com/PrajjwalDewangan" target="_blank" style="color: #2563eb; text-decoration: none;">GitHub</a>
+          </div>
+
+          <div class="resume-section-title">PROFESSIONAL SUMMARY</div>
+          <p style="font-size: 0.9rem; color: #334155; margin-bottom: 0.75rem;">
+            AI Engineer with experience across the HealthTech and Advertising industries, specializing in building production LLM-based applications and end-to-end retrieval (RAG) pipelines. Proven ability to design scalable data processing workflows across complex structured and unstructured datasets.
+          </p>
+
+          <div class="resume-section-title">TECHNICAL SKILLS</div>
+          <p style="font-size: 0.88rem; color: #334155; margin-bottom: 0.75rem; line-height: 1.6;">
+            <strong>Programming:</strong> Python, SQL<br>
+            <strong>AI & LLMs:</strong> RAG Pipelines, Prompt Engineering, LLM Evaluation, Generative AI<br>
+            <strong>Backend & APIs:</strong> FastAPI, REST APIs, API Integration<br>
+            <strong>Retrieval & AI Systems:</strong> Embeddings, Vector Search, ChromaDB, Hybrid Retrieval, Cross-Encoder Reranking<br>
+            <strong>Data & Infrastructure:</strong> PySpark, Databricks, Snowflake, dbt, Docker<br>
+            <strong>Development Tools:</strong> Git, GitHub, Hugging Face Spaces
+          </p>
+
+          <div class="resume-section-title">PROFESSIONAL EXPERIENCE</div>
+          <div class="resume-row">
+            <span>AI/ML Engineer Intern, Healthigrity</span>
+            <span>Aug 2026 – Present</span>
+          </div>
+          <ul class="resume-bullets">
+            <li>Developed Python-based clinical interpretation logic for laboratory biomarkers, covering individual parameter analysis, severity classification, and panel-level pattern recognition.</li>
+            <li>Integrated and evaluated LLMs to generate structured, patient-friendly health insights from deterministic clinical outputs, ensuring accuracy, clinical consistency, and adherence to predefined rules.</li>
+          </ul>
+
+          <div class="resume-row">
+            <span>Data Analyst Intern, MiQ Digital, Bengaluru</span>
+            <span>Jan 2024 – Jul 2024</span>
+          </div>
+          <ul class="resume-bullets">
+            <li>Analysed 30+ programmatic ad campaigns using SQL and Python to track CTR and VCR KPIs across cross-functional teams.</li>
+            <li>Reduced reporting delays by 50% by automating a biweekly ETL workflow with Python and the Slack API.</li>
+            <li>Cut report creation time from 10 to 2 hours (80%) by automating PowerPoint generation using python-pptx.</li>
+            <li>Drove a 15% lift in store visits by refining campaign targeting through behavioural and geographic audience segmentation.</li>
+          </ul>
+
+          <div class="resume-section-title">PROJECTS</div>
+          <div class="resume-row">
+            <span>Mahabharata RAG Chatbot | GitHub</span>
+            <span>Jun 2026 – Jul 2026</span>
+          </div>
+          <ul class="resume-bullets">
+            <li>Designed a hybrid retrieval pipeline for a 13,800+ chunk RAG system, combining dense (ChromaDB) and BM25 search via Reciprocal Rank Fusion with cross-encoder reranking.</li>
+            <li>Built a dual evaluation harness measuring retrieval recall and generation quality (faithfulness, answer relevance) via LLM-as-judge scoring, which found and helped fix hallucinated answers.</li>
+            <li>Added multi-query retrieval expansion, using the LLM to generate query rephrasing, improving Recall@5 from 55.6% to 66.7%.</li>
+            <li>Integrated history-aware prompts for Llama-3.1-8B-Instant (Groq/Ollama) to support follow-up conversations, deployed via Docker on Hugging Face Spaces.</li>
+          </ul>
+
+          <div class="resume-row">
+            <span>Conversational BI Data Pipeline | GitHub</span>
+            <span>Apr 2026 – Jun 2026</span>
+          </div>
+          <ul class="resume-bullets">
+            <li>Built a Snowflake + dbt pipeline (staging &rarr; intermediate &rarr; marts) modelling ~100K Olist e-commerce transactional records.</li>
+            <li>Designed a Snowflake Cortex Analyst semantic model enabling natural language-to-SQL querying over the mart layer for revenue and product performance metrics.</li>
+            <li>Created a two-tab Streamlit app (chat + dashboard), utilising Cortex Analyst for conversational querying alongside a visual KPI dashboard.</li>
+          </ul>
+
+          <div class="resume-section-title">EDUCATION</div>
+          <div class="resume-row">
+            <span>Symbiosis Institute of Technology, Pune</span>
+            <span>2020 – 2024</span>
+          </div>
+          <div class="resume-sub-row">
+            <span>B.Tech. in Information Technology (Honors in AI & ML)</span>
+            <span>GPA: 7.89 / 10</span>
+          </div>
+
+          <div class="resume-section-title">COURSES & CERTIFICATIONS</div>
+          <div class="resume-row">
+            <span>Claude Partner Network Learning Path – Anthropic</span>
+            <span>Jun 2026</span>
+          </div>
+          <div class="resume-row" style="margin-top: 0.35rem;">
+            <span>Machine Learning Specialization & Mathematics for Machine Learning – Coursera</span>
+            <span>Mar 2025 – Apr 2025</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="print-resume-btn">
+          <i class="fa-solid fa-print"></i> Print / Save as PDF
+        </button>
+        <button class="btn btn-primary" id="modal-close-action-btn">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
