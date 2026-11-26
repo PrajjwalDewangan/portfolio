@@ -84,6 +84,5 @@ portfolio-prajjwal/
 ## 📬 Contact Information
 
 - **Email**: prajjwald1@gmail.com
-- **Phone**: +91-8839365275
 - **LinkedIn**: [linkedin.com/in/prajjwald1](https://www.linkedin.com/in/prajjwald1/)
 - **GitHub**: [github.com/PrajjwalDewangan](https://github.com/PrajjwalDewangan)
