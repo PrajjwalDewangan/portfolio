@@ -1,9 +1,15 @@
 import { motion } from 'framer-motion'
-import { Award, CheckCircle2, GraduationCap } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Award,
+  BookOpen,
+  CheckCircle2,
+  GraduationCap,
+} from 'lucide-react'
 import { SectionHeading } from '@/components/SectionHeading'
 import { Badge } from '@/components/ui/badge'
 import { SpotlightCard } from '@/components/ui/spotlight-card'
-import { CERTIFICATIONS, EDUCATION } from '@/data/portfolio'
+import { CERTIFICATIONS, EDUCATION, PUBLICATIONS } from '@/data/portfolio'
 
 export function EducationSection() {
   return (
@@ -14,28 +20,28 @@ export function EducationSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           index="05"
-          eyebrow="Education"
-          title="Education & Certifications"
-          italicWord="Certifications"
+          eyebrow="Education & Research"
+          title="Education, Publications & Certifications"
+          italicWord="Publications"
         />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Formal Education */}
+          {/* Left: Formal Education + Published Research */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 flex flex-col"
+            className="lg:col-span-6 space-y-6"
           >
-            <div className="mb-4 flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              <GraduationCap className="size-4 text-primary" />
-              <span>Formal Education</span>
-            </div>
+            <div>
+              <div className="mb-4 flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <GraduationCap className="size-4 text-primary" />
+                <span>Formal Education</span>
+              </div>
 
-            <SpotlightCard className="flex-1">
-              <div className="flex h-full flex-col justify-between p-6 sm:p-7">
-                <div>
+              <SpotlightCard>
+                <div className="p-6 sm:p-7">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <Badge variant="accent" className="font-mono text-xs">
                       {EDUCATION.period}
@@ -45,29 +51,64 @@ export function EducationSection() {
                     </Badge>
                   </div>
 
-                  <h3 className="mt-5 text-2xl font-bold tracking-tight text-foreground">
+                  <h3 className="mt-4 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                     {EDUCATION.institution}
                   </h3>
-                  <p className="mt-2 text-sm font-medium text-foreground/90">
+                  <p className="mt-1.5 text-sm font-medium text-foreground/90">
                     {EDUCATION.degree}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
                     {EDUCATION.specialization}
                   </p>
                 </div>
+              </SpotlightCard>
+            </div>
 
-                <div className="mt-8 border-t border-border/60 pt-4 font-mono text-xs text-muted-foreground">
-                  Pune, India &bull; Honors Track in Artificial Intelligence &amp; Machine Learning
-                </div>
+            <div>
+              <div className="mb-4 flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <BookOpen className="size-4 text-primary" />
+                <span>Peer-Reviewed Publication</span>
               </div>
-            </SpotlightCard>
+
+              {PUBLICATIONS.map((pub) => (
+                <SpotlightCard key={pub.doi}>
+                  <div className="p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Badge variant="accent" className="font-mono text-[11px]">
+                        {pub.journal}
+                      </Badge>
+                      <span className="font-mono text-xs text-muted-foreground">
+                        {pub.year}
+                      </span>
+                    </div>
+
+                    <h4 className="mt-3 text-base font-bold leading-snug text-foreground">
+                      {pub.title}
+                    </h4>
+                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                      {pub.authors}
+                    </p>
+
+                    <a
+                      href={pub.doi}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-primary hover:underline"
+                    >
+                      <span>View Published Paper (DOI)</span>
+                      <ArrowUpRight className="size-3.5" />
+                    </a>
+                  </div>
+                </SpotlightCard>
+              ))}
+            </div>
           </motion.div>
 
-          {/* Certifications */}
+          {/* Right: Certifications */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6"
           >

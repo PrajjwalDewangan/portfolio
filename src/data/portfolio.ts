@@ -4,12 +4,6 @@ export interface MetricItem {
   sublabel: string
 }
 
-export interface EngineeringPrinciple {
-  num: string
-  title: string
-  statement: string
-}
-
 export interface PipelineStage {
   id: string
   num: string
@@ -38,14 +32,19 @@ export interface RagSimulationCase {
 export interface ProjectItem {
   id: string
   title: string
-  category: 'RAG & LLMs' | 'Data & BI' | 'Clinical AI'
+  category: 'RAG & LLMs' | 'Data & BI' | 'Clinical AI' | 'Deep Learning'
   date: string
   highlightMetric: string
   challenge: string
   summary: string
+  keyMetrics: { label: string; value: string }[]
   bullets: { label: string; text: string }[]
   outcome: string
   tags: string[]
+  liveLink?: {
+    href: string
+    label: string
+  }
   link: {
     href: string
     label: string
@@ -54,22 +53,26 @@ export interface ProjectItem {
 }
 
 export interface ExperienceItem {
-  chapterTag: string
   role: string
   company: string
   location: string
   date: string
   current?: boolean
-  narrativeLead: string
   impactHighlights?: string[]
   bullets: string[]
   tags: string[]
 }
 
-export interface SkillGroup {
-  id: string
+export interface ToolItem {
+  name: string
+  context: string
+}
+
+export interface ToolCategory {
+  id: 'languages' | 'frameworks' | 'aiml' | 'concepts'
   title: string
-  skills: string[]
+  subtitle: string
+  items: ToolItem[]
 }
 
 export interface CertificationItem {
@@ -77,6 +80,14 @@ export interface CertificationItem {
   issuer: string
   date: string
   verified: boolean
+}
+
+export interface PublicationItem {
+  title: string
+  journal: string
+  year: string
+  authors: string
+  doi: string
 }
 
 export const PROFILE = {
@@ -102,30 +113,9 @@ export const NAV_LINKS = [
   { href: '#projects', label: 'Projects' },
   { href: '#architecture', label: 'Deep Dive' },
   { href: '#experience', label: 'Experience' },
-  { href: '#skills', label: 'Skills' },
+  { href: '#tools', label: 'Tools' },
   { href: '#education', label: 'Education' },
   { href: '#contact', label: 'Contact' },
-]
-
-export const ENGINEERING_PRINCIPLES: EngineeringPrinciple[] = [
-  {
-    num: 'I',
-    title: 'Retrieval Before Generation',
-    statement:
-      'A brilliant LLM cannot rescue weak context. I invest first in multi-query expansion, hybrid dense-sparse fusion, and cross-encoder reranking.',
-  },
-  {
-    num: 'II',
-    title: 'Eval as a First-Class Citizen',
-    statement:
-      'If you cannot measure faithfulness and recall, you are shipping guesses. Every pipeline I build ships with automated LLM-as-a-Judge harnesses.',
-  },
-  {
-    num: 'III',
-    title: 'Deterministic Guardrails',
-    statement:
-      'Privacy boundaries and clinical rules belong in deterministic code—never prompt wishes. LLMs should synthesize truth, not invent it.',
-  },
 ]
 
 export const METRICS: MetricItem[] = [
@@ -135,19 +125,19 @@ export const METRICS: MetricItem[] = [
     sublabel: 'Hybrid dense + sparse RAG corpus',
   },
   {
-    value: '66.7%',
-    label: 'Recall@5 Achieved',
-    sublabel: '+11.1% lift via query expansion',
+    value: '97.0%',
+    label: 'Zero-Shot Agreement',
+    sublabel: 'English + Hinglish LLM routing',
+  },
+  {
+    value: '95.38%',
+    label: 'Peak OSA Accuracy',
+    sublabel: 'Published CNN-LSTM hybrid model',
   },
   {
     value: '80%',
     label: 'Faster Reporting',
     sublabel: 'Automated ETL & slide generation',
-  },
-  {
-    value: '100K+',
-    label: 'Records Modelled',
-    sublabel: 'dbt & Snowflake mart layers',
   },
 ]
 
@@ -264,27 +254,90 @@ export const RAG_SIMULATIONS: RagSimulationCase[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 'mahabharata-rag',
+    title: 'Mahabharata Hybrid RAG Chatbot',
+    category: 'RAG & LLMs',
+    date: 'Jun 2026 – Jul 2026',
+    highlightMetric: 'Recall@5: 66.7% (+11.1%) • Live App',
+    challenge:
+      'Querying 13,800+ chunks of an 18-parva ancient epic breaks standard vector search: archaic names, synonyms, and multi-chapter narratives cause vocabulary mismatch and hallucinations.',
+    summary:
+      'A conversational Q&A system built to query the complete 18-parva historical epic (13,800+ chunks) with natural language, combining hybrid dense + sparse search, query expansion, cross-encoder reranking, and automated LLM-as-a-Judge evaluation.',
+    keyMetrics: [
+      { label: 'Indexed Corpus', value: '13,800+ chunks' },
+      { label: 'Recall@5 Lift', value: '55.6% → 66.7%' },
+      { label: 'Retrieval Fusion', value: 'ChromaDB + BM25' },
+      { label: 'Deployment', value: 'Vercel + HF Spaces' },
+    ],
+    bullets: [
+      {
+        label: 'Hybrid Retrieval Engine',
+        text: 'Fuses dense semantic vector search (ChromaDB, Git LFS) with sparse lexical search (BM25) via Reciprocal Rank Fusion (RRF), refined by a cross-encoder reranker.',
+      },
+      {
+        label: 'Dual Evaluation Harness',
+        text: 'Built custom benchmarks (eval_retrieval.py & eval_generation.py) using LLM-as-a-Judge to score faithfulness and answer relevance, catching and resolving hallucinated outputs.',
+      },
+      {
+        label: 'Multi-Query Expansion',
+        text: 'Integrated zero-shot LLM query reformulation to generate 3 search variants per question, lifting Recall@5 from 55.6% to 66.7%.',
+      },
+      {
+        label: 'Production Deployment',
+        text: 'Implemented history-aware prompting for Llama-3.1-8B-Instant (Groq/Ollama), containerized with FastAPI + Docker on Hugging Face Spaces with a live Vercel frontend.',
+      },
+    ],
+    outcome:
+      'Lifted Recall@5 by +11.1% absolute and shipped a live web interface delivering grounded, parva-cited answers with 0.95+ Judge faithfulness.',
+    tags: [
+      'Python',
+      'ChromaDB',
+      'BM25',
+      'RRF',
+      'Cross-Encoder',
+      'LLM-as-a-Judge',
+      'FastAPI',
+      'Docker',
+      'Vercel',
+    ],
+    liveLink: {
+      href: 'https://mahabharata-rag-three.vercel.app/',
+      label: 'Live App',
+    },
+    link: {
+      href: 'https://github.com/PrajjwalDewangan/mahabharata-rag',
+      label: 'GitHub Repo',
+      external: true,
+    },
+  },
+  {
     id: 'yearlens-v2',
     title: 'YearLens v2 — Evidence-Grounded Year-in-Review Assistant',
     category: 'RAG & LLMs',
     date: 'Dec 2026',
     highlightMetric: '<50ms Cache • Privacy-Verified GenAI',
     challenge:
-      'Personal journals, calendars, and team retros are messy, multi-format, and filled with private entries that can never leak into shareable summaries.',
+      'Personal journals, calendars, and team retros are messy, multi-format, and contain sensitive private entries that must never leak into shareable summaries.',
     summary:
-      'Evidence-grounded GenAI assistant that ingests multi-format personal and team data (Markdown journals, .ics/.csv calendars, expense logs, and retros) to generate cited insights, cascading user-challengeable plans, interactive Recharts analytics, and privacy-verified Story Decks.',
+      'Evidence-grounded GenAI assistant that ingests multi-format personal and team logs (Markdown journals, .ics/.csv calendars, expenses, and retros) to generate cited insights, user-challengeable plans, interactive analytics, and privacy-verified Story Decks.',
+    keyMetrics: [
+      { label: 'Cached Reloads', value: '<50ms (SHA-256)' },
+      { label: 'Streaming', value: 'Live SSE Pipeline' },
+      { label: 'Privacy Guard', value: 'Gate + Leak Scanner' },
+      { label: 'Auth Security', value: 'HMAC-SHA256 + scrypt' },
+    ],
     bullets: [
       {
         label: 'Speed-First GenAI & SSE Streaming',
-        text: 'Built with the google-genai SDK using structured JSON outputs, automatic multi-model fallback, SHA-256 evidence-hash caching (<50ms repeat loads), and real-time SSE pipeline progress streaming.',
+        text: 'Built with the google-genai SDK using structured JSON outputs, automatic multi-model fallback, SHA-256 evidence-hash caching (<50ms repeat loads), and live SSE progress streaming.',
       },
       {
         label: 'Deterministic Privacy Gate & Leak Scanner',
-        text: 'Strips private evidence atoms and linked citations before LLM story generation, then runs a post-generation leak scanner that emits a structured Privacy Exclusion Audit Report.',
+        text: 'Strips private evidence atoms and linked citations before story generation, then runs a post-generation leak scanner that outputs a structured Privacy Exclusion Audit Report.',
       },
       {
         label: 'Auto-Schema Mapper & Cascading Plans',
-        text: 'Includes an LLM CSV auto-schema mapper with confidence badges and user-challengeable insights that render Before/After diffs and automatically flag linked Year-Ahead Plan items.',
+        text: 'Includes an LLM CSV auto-schema mapper with confidence badges and user-challengeable insights that show Before/After diffs and flag linked Year-Ahead Plan items.',
       },
       {
         label: 'Owner-Scoped Auth & Full-Stack Delivery',
@@ -307,54 +360,111 @@ export const PROJECTS: ProjectItem[] = [
     ],
     link: {
       href: 'https://github.com/PrajjwalDewangan/prompt-wars-main-challenge',
-      label: 'View Repository',
+      label: 'GitHub Repo',
       external: true,
     },
   },
   {
-    id: 'mahabharata-rag',
-    title: 'Mahabharata Hybrid RAG Chatbot',
+    id: 'pehla-kadam',
+    title: 'Pehla Kadam — WhatsApp Support Intent Automation',
     category: 'RAG & LLMs',
-    date: 'Jun 2026 – Jul 2026',
-    highlightMetric: 'Recall@5: 66.7% (+11.1%)',
+    date: 'Dec 2026',
+    highlightMetric: '97.0% Zero-Shot • $0 / 1k Messages',
     challenge:
-      'Querying 13,800+ chunks of an 18-parva ancient epic breaks naive vector search: archaic names, synonyms, and sprawling episodes cause severe vocabulary mismatch and hallucinations.',
+      'Student WhatsApp support messages mix English and Hinglish across 8 policy intents; training a supervised classifier on 200 rows leaks template duplicates, while raw 8B LLM reply drafting violates tone and compliance rules.',
     summary:
-      'A conversational Q&A system built to query the complete 18-parva historical epic (13,800+ chunks) with natural language. Solved ancient linguistic mismatch using hybrid dense and sparse search, boosted with query reformulation and an automated evaluation pipeline.',
+      'A zero-cost, zero-leakage GenAI support workflow that classifies English and Hinglish WhatsApp messages using local Ollama (llama3:latest) with JSON Schema enum constraints and generates policy-validated deterministic replies.',
+    keyMetrics: [
+      { label: 'Zero-Shot Agreement', value: '97.0% (194/200)' },
+      { label: 'Perfect Intents', value: '1.00 F1 on 6/8' },
+      { label: 'External API Cost', value: '$0 / 1,000 msgs' },
+      { label: 'Token Footprint', value: '~335 tokens / msg' },
+    ],
     bullets: [
       {
-        label: 'Hybrid Retrieval Engine',
-        text: 'Fuses dense semantic vector search (ChromaDB, Git LFS) with sparse lexical search (BM25) via Reciprocal Rank Fusion (RRF), further refined using a cross-encoder reranker.',
+        label: 'Zero-Leakage Schema-Constrained Routing',
+        text: 'Classifies messages zero-shot from policy definitions using Ollama /api/chat (temperature=0) with a strict JSON Schema enum constraint and in-memory deduplication (189 unique calls across 200 rows).',
       },
       {
-        label: 'Dual Evaluation Harness',
-        text: 'Engineered custom benchmarks (eval_retrieval.py & eval_generation.py) utilizing LLM-as-a-judge to rigorously evaluate faithfulness and answer relevance, pinpointing and eliminating hallucinated responses.',
+        label: 'Deterministic Policy-Validated Replies',
+        text: 'Empirical tests showed 8B LLMs drifted on Hinglish tone and dropped mandatory clauses; replaced free-form drafting with Hinglish/English language detection and validate_reply() templates enforcing <60 words, zero emojis, exact pricing, and one-line STOP opt-outs.',
       },
       {
-        label: 'Query Expansion',
-        text: 'Integrated automated multi-query reformulation, elevating Recall@5 from 55.6% to 66.7%.',
+        label: 'Offline Benchmarking & Error Analysis',
+        text: 'Evaluated strictly post-hoc against 200 manual labels (97.0% agreement, 1.00 F1 on 6 intents), isolating all 6 boundary disagreements to ambiguous UPI payment-deducted vs. course-access cases.',
       },
       {
-        label: 'Production Deployment',
-        text: 'Implemented history-aware prompting for Llama-3.1-8B-Instant (Groq/Ollama), packaged as a FastAPI microservice containerized with Docker on Hugging Face Spaces.',
+        label: 'Cost Modeling & Unit Tests',
+        text: 'Measured exact prompt/completion token usage (~326.8 input + ~8.5 output per message), modeled 1,000-message compute trade-offs across local CPU vs. Groq free tier, and covered policy contracts with unittest.',
       },
     ],
     outcome:
-      'Lifted Recall@5 from 55.6% to 66.7% (+11.1% absolute) and surfaced grounded parva citations with 0.95+ Judge faithfulness.',
+      'Achieved 97.0% zero-shot classification agreement and 100% reply policy compliance at $0 external API spend with full offline reproducibility.',
     tags: [
       'Python',
-      'ChromaDB',
-      'BM25',
-      'RRF',
-      'Cross-Encoder',
-      'LLM-as-a-Judge',
-      'FastAPI',
-      'Docker',
-      'Hugging Face',
+      'Ollama',
+      'Llama 3',
+      'JSON Schema',
+      'Hinglish NLP',
+      'Policy Validation',
+      'Pandas',
+      'Unit Testing',
     ],
     link: {
-      href: 'https://github.com/PrajjwalDewangan/mahabharata-rag',
-      label: 'View Repository',
+      href: 'https://github.com/PrajjwalDewangan/pehla-kadam-support-automation',
+      label: 'GitHub Repo',
+      external: true,
+    },
+  },
+  {
+    id: 'sleep-apnea-dl',
+    title: 'Sleep Apnea Detection — Hybrid CNN-LSTM Deep Learning',
+    category: 'Deep Learning',
+    date: '2024 – Jan 2025',
+    highlightMetric: '95.38% Accuracy • Published Research',
+    challenge:
+      'Obstructive Sleep Apnea (OSA) causes repeated airway obstructions and oxygen drops during sleep, yet manual polysomnography screening is slow and requires capturing both local waveform features and long-range temporal dependencies.',
+    summary:
+      'Published deep learning research comparing CNN, LSTM, and a Hybrid CNN-LSTM architecture for Obstructive Sleep Apnea identification, systematically benchmarking optimizers (Adam, RMSprop, Nadam) and activation functions.',
+    keyMetrics: [
+      { label: 'Hybrid CNN-LSTM', value: '95.38% peak acc.' },
+      { label: 'Best Optimizer', value: 'Nadam (95.22%)' },
+      { label: 'LSTM + Sigmoid', value: '93.80% acc.' },
+      { label: 'Publication', value: 'JES Vol. 20 (2024)' },
+    ],
+    bullets: [
+      {
+        label: 'Hybrid CNN-LSTM Architecture',
+        text: 'Combined convolutional spatial feature extraction with LSTM sequential modeling to outperform standalone CNN and LSTM baselines, reaching 95.38% peak test accuracy.',
+      },
+      {
+        label: 'Optimizer & Activation Benchmarking',
+        text: 'Conducted controlled ablations across Adam, RMSprop, and Nadam optimizers (Nadam peaked at 95.22%) alongside activation function analysis (LSTM + Sigmoid reached 93.80%).',
+      },
+      {
+        label: 'Peer-Reviewed Journal Publication',
+        text: 'Co-authored and published "Obstructive Sleep Apnea Syndrome Identification Using CNN-LSTM Hybrid Model" in the Journal of Electrical Systems, Volume 20, Issue 2 (2024).',
+      },
+    ],
+    outcome:
+      'Validated a 95.38% accurate hybrid neural network architecture for OSA screening and published the peer-reviewed findings in the Journal of Electrical Systems.',
+    tags: [
+      'Python',
+      'Deep Learning',
+      'CNN',
+      'LSTM',
+      'Hybrid Neural Networks',
+      'Nadam',
+      'Jupyter Notebook',
+      'Healthcare Research',
+    ],
+    liveLink: {
+      href: 'https://doi.org/10.52783/jes.2013',
+      label: 'Published Paper',
+    },
+    link: {
+      href: 'https://github.com/PrajjwalDewangan/sleep-apnea-analysis',
+      label: 'GitHub Repo',
       external: true,
     },
   },
@@ -365,25 +475,31 @@ export const PROJECTS: ProjectItem[] = [
     date: 'Apr 2026 – Jun 2026',
     highlightMetric: '~100K Records • NL-to-SQL',
     challenge:
-      'Non-technical stakeholders shouldn’t wait on ad-hoc SQL tickets just to explore revenue, retention, and product performance across 100K+ transactional records.',
+      'Business stakeholders wait on ad-hoc SQL queries just to inspect revenue, retention, and product performance across 100K+ raw e-commerce transactional rows.',
     summary:
-      'Modern analytics engineering pipeline transforming ~100K raw e-commerce transactional records into conversational business intelligence using Snowflake Cortex Analyst.',
+      'Modern analytics engineering pipeline transforming ~100K Olist e-commerce transactional records through dbt dimensional models into a Snowflake Cortex Analyst natural-language BI workspace.',
+    keyMetrics: [
+      { label: 'Records Modelled', value: '~100K rows' },
+      { label: 'dbt Layers', value: 'Staging → Marts' },
+      { label: 'Query Interface', value: 'NL-to-SQL Semantic' },
+      { label: 'Frontend', value: '2-Tab Streamlit' },
+    ],
     bullets: [
       {
         label: 'Dimensional Modeling',
-        text: 'Engineered Snowflake + dbt multi-layer data transformations (staging → intermediate → marts) modeling ~100K Olist e-commerce records.',
+        text: 'Engineered Snowflake + dbt multi-layer transformations (staging → intermediate → marts) modeling ~100K Olist e-commerce transactional records.',
       },
       {
         label: 'Semantic Natural Language-to-SQL',
-        text: 'Designed a Snowflake Cortex Analyst semantic model enabling business stakeholders to query revenue and product performance KPIs directly in plain English.',
+        text: 'Designed a Snowflake Cortex Analyst semantic model enabling stakeholders to query revenue and product performance KPIs directly in plain English.',
       },
       {
         label: 'Interactive Streamlit Application',
-        text: 'Built a two-tab web interface featuring conversational natural language querying alongside an interactive visual KPI analytics dashboard.',
+        text: 'Built a two-tab web interface pairing conversational Cortex Analyst querying with an interactive visual KPI analytics dashboard.',
       },
     ],
     outcome:
-      'Unified clean dbt mart layers with plain-English KPI querying in a single two-tab conversational + visual analytics workspace.',
+      'Unified tested dbt mart layers with plain-English KPI querying inside a single conversational + visual analytics app.',
     tags: [
       'Snowflake',
       'dbt',
@@ -395,7 +511,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     link: {
       href: 'https://github.com/PrajjwalDewangan/olist-ecommerce-analytics',
-      label: 'View Repository',
+      label: 'GitHub Repo',
       external: true,
     },
   },
@@ -406,9 +522,15 @@ export const PROJECTS: ProjectItem[] = [
     date: 'Aug 2026 – Present',
     highlightMetric: 'Deterministic + Grounded LLM',
     challenge:
-      'Multi-analyte lab reports are opaque to patients, yet letting an unguarded LLM interpret medical numbers directly introduces unacceptable clinical hallucination risks.',
+      'Multi-analyte lab panels are difficult for patients to interpret, while allowing an unguarded LLM to diagnose lab values directly creates clinical hallucination risks.',
     summary:
-      'Clinical decision support algorithms and deterministic LLM evaluation developed at Healthigrity to translate complex laboratory results into accurate, patient-ready insights.',
+      'Clinical decision support logic and deterministic LLM evaluation developed at Healthigrity to translate multi-analyte laboratory panels into accurate, patient-ready insights.',
+    keyMetrics: [
+      { label: 'Lab Panels', value: '5+ Clinical Domains' },
+      { label: 'Scoring Engine', value: 'Deterministic Rules' },
+      { label: 'LLM Role', value: 'Grounded Summaries' },
+      { label: 'Domain', value: 'HealthTech AI' },
+    ],
     bullets: [
       {
         label: 'Biomarker Interpretation Logic',
@@ -416,15 +538,15 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         label: 'Pattern Recognition',
-        text: 'Created parameter thresholds, severity classification tiers, and panel-level pattern recognition engines for deterministic clinical scoring.',
+        text: 'Built parameter thresholds, severity classification tiers, and panel-level pattern recognition engines for deterministic clinical scoring.',
       },
       {
         label: 'Faithful Patient Summaries',
-        text: 'Integrated LLMs to generate structured, compassionate patient summaries with strict adherence to clinical guidelines, eliminating medical hallucination risks.',
+        text: 'Integrated and evaluated LLMs to generate structured, compassionate patient summaries strictly grounded in deterministic clinical outputs.',
       },
     ],
     outcome:
-      'Decoupled clinical truth (deterministic Python rules) from language synthesis (evaluated LLMs) for safe, compassionate patient reports.',
+      'Separated clinical classification (deterministic Python rules) from language generation (evaluated LLMs) for consistent, hallucination-free patient reports.',
     tags: [
       'Python',
       'Clinical AI',
@@ -434,7 +556,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     link: {
       href: '#experience',
-      label: 'View Healthigrity Role',
+      label: 'Healthigrity Role',
       external: false,
     },
   },
@@ -442,14 +564,11 @@ export const PROJECTS: ProjectItem[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    chapterTag: 'Present Chapter — Healthcare AI',
     role: 'AI/ML Engineer Intern',
     company: 'Healthigrity',
     location: 'Healthcare AI Systems',
     date: 'Aug 2026 – Present',
     current: true,
-    narrativeLead:
-      'Building clinical decision support where deterministic Python rule engines meet evaluated LLMs—translating raw laboratory biomarkers into safe, patient-friendly guidance.',
     impactHighlights: [
       'Multi-Analyte Panels',
       'Deterministic Rule Engine',
@@ -468,13 +587,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     ],
   },
   {
-    chapterTag: 'Origin Chapter — Data & Automation at Scale',
     role: 'Data Analyst Intern',
     company: 'MiQ Digital',
     location: 'Bengaluru, India',
     date: 'Jan 2024 – Jul 2024',
-    narrativeLead:
-      'Where I learned to turn messy real-world campaign data into automated pipelines—cutting manual reporting by 80% and proving that disciplined data engineering compounds every downstream decision.',
     impactHighlights: [
       '50% Faster Reporting',
       '80% Time Saved',
@@ -497,67 +613,63 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
 ]
 
-export const SKILL_GROUPS: SkillGroup[] = [
-  {
-    id: 'ai-llms',
-    title: 'AI & LLMs',
-    skills: [
-      'RAG Pipelines',
-      'Prompt Engineering',
-      'LLM Evaluation (LLM-as-a-Judge)',
-      'Generative AI',
-      'Query Expansion',
-      'History-Aware Prompts',
-      'Llama 3.1 & Open-Weight LLMs',
-    ],
-  },
-  {
-    id: 'retrieval',
-    title: 'Retrieval & AI Systems',
-    skills: [
-      'Embeddings',
-      'Vector Search',
-      'ChromaDB',
-      'BM25 Sparse Search',
-      'Hybrid Retrieval',
-      'Reciprocal Rank Fusion (RRF)',
-      'Cross-Encoder Reranking',
-    ],
-  },
-  {
-    id: 'backend',
-    title: 'Backend & APIs',
-    skills: [
-      'FastAPI',
-      'REST APIs',
-      'API Integration',
-      'Streamlit',
-      'Groq API',
-      'Ollama API',
-    ],
-  },
-  {
-    id: 'data',
-    title: 'Data & Infrastructure',
-    skills: [
-      'Snowflake',
-      'dbt (Data Build Tool)',
-      'Snowflake Cortex Analyst',
-      'PySpark',
-      'Databricks',
-      'Docker',
-      'ETL Pipelines',
-    ],
-  },
+export const TOOL_CATEGORIES: ToolCategory[] = [
   {
     id: 'languages',
-    title: 'Programming Languages',
-    skills: ['Python (Advanced)', 'SQL (Complex Analytical Queries)'],
+    title: 'Languages',
+    subtitle: 'Core languages for backend services, data pipelines, and interactive UIs',
+    items: [
+      { name: 'Python', context: 'FastAPI services, RAG pipelines, clinical rule engines, ML' },
+      { name: 'SQL', context: 'Snowflake analytical queries, dbt dimensional modeling' },
+      { name: 'TypeScript', context: 'React frontends, typed API clients, SSE streaming UIs' },
+      { name: 'JavaScript', context: 'Interactive web interfaces and browser tooling' },
+      { name: 'HTML / CSS', context: 'Semantic layouts, Tailwind CSS v4, print-ready views' },
+    ],
   },
   {
-    id: 'tools',
-    title: 'Development Tools',
-    skills: ['Git & GitHub', 'Hugging Face Spaces', 'Git LFS', 'VS Code'],
+    id: 'frameworks',
+    title: 'Frameworks & Platforms',
+    subtitle: 'Backend APIs, analytics stacks, containers, and frontend frameworks',
+    items: [
+      { name: 'FastAPI', context: 'Async REST & SSE streaming microservices' },
+      { name: 'React & Vite', context: 'Responsive dashboards, Story Decks, and portfolio apps' },
+      { name: 'Tailwind CSS & shadcn/ui', context: 'Accessible component primitives and design tokens' },
+      { name: 'Streamlit', context: 'Rapid conversational BI & KPI analytics apps' },
+      { name: 'dbt (Data Build Tool)', context: 'Staging → intermediate → mart SQL transformations' },
+      { name: 'Snowflake & Cortex Analyst', context: 'Cloud warehousing and semantic NL-to-SQL' },
+      { name: 'PySpark & Databricks', context: 'Distributed data processing and ETL workflows' },
+      { name: 'Docker & Git LFS', context: 'Single-container deployment and vector store versioning' },
+      { name: 'Pytest & unittest', context: 'E2E API tests, privacy leak checks, policy contracts' },
+    ],
+  },
+  {
+    id: 'aiml',
+    title: 'AI & ML Stack',
+    subtitle: 'LLM SDKs, retrieval stores, rerankers, and deep learning architectures',
+    items: [
+      { name: 'Google GenAI SDK (Gemini)', context: 'Structured JSON outputs, fallback routing, interactions' },
+      { name: 'Llama 3.1 / Groq / Ollama', context: 'Low-latency hosted & zero-cost local open-weight inference' },
+      { name: 'ChromaDB', context: '384-dim dense vector indexing and semantic search' },
+      { name: 'BM25 Sparse Search', context: 'Exact lexical matching for names & domain terminology' },
+      { name: 'Cross-Encoder Rerankers', context: 'Deep query-document cross-attention top-k selection' },
+      { name: 'CNN & LSTM Hybrids', context: 'Spatial + temporal deep learning (95.38% OSA detection)' },
+      { name: 'Hugging Face Spaces & Vercel', context: 'Cloud hosting for ML backends and web frontends' },
+    ],
+  },
+  {
+    id: 'concepts',
+    title: 'Core Concepts & Systems',
+    subtitle: 'Architectural patterns applied across retrieval, evaluation, and security',
+    items: [
+      { name: 'Hybrid Retrieval & RRF (k=60)', context: 'Scale-free merging of dense semantic and sparse lexical ranks' },
+      { name: 'Multi-Query Expansion', context: 'Zero-shot query reformulation (+11.1% Recall@5 lift)' },
+      { name: 'LLM-as-a-Judge Evaluation', context: 'Automated Faithfulness, Answer Relevance, and Recall scoring' },
+      { name: 'Deterministic Guardrails', context: 'Pre-generation privacy gates, leak scanners, and clinical rules' },
+      { name: 'Schema-Constrained Generation', context: 'JSON Schema enums and temperature=0 zero-shot routing' },
+      { name: 'Evidence-Hash Caching', context: 'SHA-256 invalidation for <50ms deterministic repeat loads' },
+      { name: 'Dimensional Data Modeling', context: 'Staging, intermediate, and semantic mart layers for BI' },
+      { name: 'Workspace Auth & Security', context: 'HMAC-SHA256 Bearer tokens, scrypt salts, IDOR protection' },
+    ],
   },
 ]
 
@@ -568,6 +680,16 @@ export const EDUCATION = {
   gpa: '7.89 / 10',
   specialization: 'Specialization in Artificial Intelligence & Machine Learning',
 }
+
+export const PUBLICATIONS: PublicationItem[] = [
+  {
+    title: 'Obstructive Sleep Apnea Syndrome Identification Using CNN-LSTM Hybrid Model',
+    journal: 'Journal of Electrical Systems, Vol. 20, Issue 2',
+    year: '2024',
+    authors: 'Prasanna Kulkarni, Deepali Vora, Prajjwal Dewangan, Rohi Bindal, Nilima Zade, Anshita Singh, Aditya Gupte',
+    doi: 'https://doi.org/10.52783/jes.2013',
+  },
+]
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {

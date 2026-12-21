@@ -5,6 +5,7 @@ import {
   Briefcase,
   CheckCircle2,
   Compass,
+  ExternalLink,
   Github,
 } from 'lucide-react'
 import { useState } from 'react'
@@ -18,6 +19,7 @@ import { cn } from '@/lib/utils'
 const CATEGORIES: Array<'All' | ProjectItem['category']> = [
   'All',
   'RAG & LLMs',
+  'Deep Learning',
   'Data & BI',
   'Clinical AI',
 ]
@@ -41,7 +43,7 @@ export function ProjectsSection() {
             eyebrow="Selected Work"
             title="Featured Projects"
             italicWord="Featured"
-            description="Production LLM systems, hybrid retrieval pipelines, and data workflows—structured by the problem tackled, how it was built, and the measured result."
+            description="Production LLM systems, hybrid retrieval pipelines, published deep learning research, and data workflows—structured by challenge, architecture, and measured outcome."
           />
 
           {/* Spring Filter Pills */}
@@ -85,17 +87,17 @@ export function ProjectsSection() {
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{
                   duration: 0.38,
-                  delay: idx * 0.05,
+                  delay: idx * 0.04,
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
                 <SpotlightCard className="group">
                   <div className="p-6 sm:p-8">
-                    {/* Case Study Header */}
+                    {/* Project Header */}
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-mono text-xs font-semibold text-primary">
-                          CASE 0{idx + 1}
+                          0{idx + 1}
                         </span>
                         <span className="text-border">/</span>
                         <Badge variant="accent" className="font-mono text-[11px]">
@@ -110,13 +112,51 @@ export function ProjectsSection() {
                       </span>
                     </div>
 
-                    <h3 className="mt-4 text-2xl font-bold tracking-tight text-foreground sm:text-[1.75rem]">
-                      {project.title}
-                    </h3>
+                    <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
+                      <div>
+                        <h3 className="text-2xl font-bold tracking-tight text-foreground sm:text-[1.75rem]">
+                          {project.title}
+                        </h3>
+                        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                          {project.summary}
+                        </p>
+                      </div>
 
-                    {/* Story Arc: The Problem -> The System */}
-                    <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
-                      {/* Left: The Problem + The Outcome */}
+                      {project.liveLink && (
+                        <Button size="sm" className="shrink-0 group/live" asChild>
+                          <a
+                            href={project.liveLink.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <ExternalLink className="size-3.5" />
+                            <span>{project.liveLink.label}</span>
+                            <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover/live:translate-x-0.5 group-hover/live:-translate-y-0.5" />
+                          </a>
+                        </Button>
+                      )}
+                    </div>
+
+                    {/* Detailed Key Metrics Strip */}
+                    <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                      {project.keyMetrics.map((m) => (
+                        <div
+                          key={m.label}
+                          className="rounded-lg border border-border/65 bg-background/60 px-3.5 py-2.5"
+                        >
+                          <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                            {m.label}
+                          </div>
+                          <div className="mt-0.5 font-mono text-xs font-semibold text-foreground">
+                            {m.value}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Problem -> Architecture -> Outcome */}
+                    <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+                      {/* Left: Challenge + Outcome */}
                       <div className="space-y-4 lg:col-span-5">
                         <div className="rounded-xl border border-border/70 bg-muted/30 p-4">
                           <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
@@ -131,7 +171,7 @@ export function ProjectsSection() {
                         <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] p-4">
                           <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">
                             <CheckCircle2 className="size-3.5" />
-                            <span>The Outcome</span>
+                            <span>Measured Outcome</span>
                           </div>
                           <p className="mt-2 text-sm leading-relaxed text-foreground/90">
                             {project.outcome}
@@ -139,10 +179,10 @@ export function ProjectsSection() {
                         </div>
                       </div>
 
-                      {/* Right: Architecture & Engineering Decisions */}
+                      {/* Right: Engineering Breakdown */}
                       <div className="lg:col-span-7">
                         <div className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                          How It Was Engineered
+                          Architecture &amp; Implementation
                         </div>
                         <ul className="space-y-3">
                           {project.bullets.map((bullet) => (
@@ -164,7 +204,7 @@ export function ProjectsSection() {
                     </div>
                   </div>
 
-                  {/* Case Study Footer */}
+                  {/* Card Footer */}
                   <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border/60 bg-muted/25 px-6 py-4 sm:px-8">
                     <div className="flex flex-wrap gap-1.5">
                       {project.tags.map((tag) => (
@@ -178,12 +218,24 @@ export function ProjectsSection() {
                       ))}
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       {project.id === 'mahabharata-rag' && (
                         <Button variant="ghost" size="sm" asChild>
                           <a href="#architecture">
                             <span>Inspect Pipeline</span>
                             <ArrowDownRight className="size-3.5" />
+                          </a>
+                        </Button>
+                      )}
+                      {project.liveLink && (
+                        <Button variant="outline" size="sm" asChild>
+                          <a
+                            href={project.liveLink.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <ExternalLink className="size-3.5" />
+                            <span>{project.liveLink.label}</span>
                           </a>
                         </Button>
                       )}

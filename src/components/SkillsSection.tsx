@@ -1,74 +1,151 @@
-import { motion } from 'framer-motion'
-import { Brain, Cloud, Code2, Search, Server, Wrench } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Brain, Code2, Compass, Layers } from 'lucide-react'
+import { useState } from 'react'
 import { SectionHeading } from '@/components/SectionHeading'
-import { Badge } from '@/components/ui/badge'
 import { SpotlightCard } from '@/components/ui/spotlight-card'
-import { SKILL_GROUPS } from '@/data/portfolio'
+import { TOOL_CATEGORIES, type ToolCategory } from '@/data/portfolio'
+import { cn } from '@/lib/utils'
 
-const GROUP_ICONS: Record<string, typeof Brain> = {
-  'ai-llms': Brain,
-  retrieval: Search,
-  backend: Server,
-  data: Cloud,
+const CATEGORY_ICONS: Record<ToolCategory['id'], typeof Code2> = {
   languages: Code2,
-  tools: Wrench,
+  frameworks: Layers,
+  aiml: Brain,
+  concepts: Compass,
 }
 
+const FILTER_OPTIONS: Array<{ id: 'all' | ToolCategory['id']; label: string }> = [
+  { id: 'all', label: 'All' },
+  { id: 'languages', label: 'Languages' },
+  { id: 'frameworks', label: 'Frameworks' },
+  { id: 'aiml', label: 'AI / ML' },
+  { id: 'concepts', label: 'Concepts' },
+]
+
 export function SkillsSection() {
+  const [activeFilter, setActiveFilter] = useState<'all' | ToolCategory['id']>(
+    'all'
+  )
+
+  const visibleCategories =
+    activeFilter === 'all'
+      ? TOOL_CATEGORIES
+      : TOOL_CATEGORIES.filter((cat) => cat.id === activeFilter)
+
   return (
-    <section id="skills" className="border-b border-border/60 py-24 sm:py-28">
+    <section id="tools" className="border-b border-border/60 py-24 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          index="04"
-          eyebrow="Capabilities"
-          title="Technical Stack"
-          italicWord="Stack"
-          description="Languages, retrieval engines, evaluation tooling, and cloud infrastructure used across my projects."
-        />
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end mb-2">
+          <SectionHeading
+            index="04"
+            eyebrow="Technical Stack"
+            title="Tools Behind the Work"
+            italicWord="Tools"
+            description="The languages, frameworks, AI/ML stack, and engineering concepts used across my production systems and research."
+          />
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {SKILL_GROUPS.map((group, idx) => {
-            const Icon = GROUP_ICONS[group.id] ?? Code2
-            return (
-              <motion.div
-                key={group.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.4,
-                  delay: idx * 0.05,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-              >
-                <SpotlightCard className="h-full">
-                  <div className="p-6">
-                    <div className="mb-4 flex items-center gap-2.5">
-                      <div className="flex size-8 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
-                        <Icon className="size-4" />
-                      </div>
-                      <h3 className="font-semibold tracking-tight text-foreground">
-                        {group.title}
-                      </h3>
-                    </div>
-
-                    <div className="flex flex-wrap gap-1.5">
-                      {group.skills.map((skill) => (
-                        <Badge
-                          key={skill}
-                          variant="secondary"
-                          className="font-normal text-xs py-1 px-2.5 transition-colors hover:border-primary/40 hover:text-foreground"
-                        >
-                          {skill}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                </SpotlightCard>
-              </motion.div>
-            )
-          })}
+          {/* Interactive Category Filter */}
+          <div className="flex flex-wrap gap-1.5 pb-12">
+            {FILTER_OPTIONS.map((opt) => {
+              const isSelected = activeFilter === opt.id
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setActiveFilter(opt.id)}
+                  className={cn(
+                    'relative rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer',
+                    isSelected
+                      ? 'border-primary/40 text-primary-foreground'
+                      : 'border-border/70 bg-card/60 text-muted-foreground hover:text-foreground hover:border-foreground/20'
+                  )}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="tools-filter-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-primary"
+                    />
+                  )}
+                  <span className="relative z-10">{opt.label}</span>
+                </button>
+              )
+            })}
+          </div>
         </div>
+
+        <motion.div
+          layout
+          className={cn(
+            'grid grid-cols-1 gap-6',
+            activeFilter === 'all' ? 'lg:grid-cols-2' : 'lg:grid-cols-1'
+          )}
+        >
+          <AnimatePresence mode="popLayout">
+            {visibleCategories.map((category, idx) => {
+              const Icon = CATEGORY_ICONS[category.id]
+              return (
+                <motion.div
+                  key={category.id}
+                  layout
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: idx * 0.05,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  <SpotlightCard className="h-full">
+                    <div className="p-6 sm:p-7">
+                      <div className="flex items-start justify-between gap-4 border-b border-border/60 pb-4">
+                        <div className="flex items-center gap-3">
+                          <div className="flex size-9 items-center justify-center rounded-lg border border-primary/25 bg-primary/10 text-primary">
+                            <Icon className="size-4" />
+                          </div>
+                          <div>
+                            <h3 className="text-lg font-bold tracking-tight text-foreground">
+                              {category.title}
+                            </h3>
+                            <p className="text-xs text-muted-foreground">
+                              {category.subtitle}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="font-mono text-xs text-muted-foreground">
+                          {category.items.length} items
+                        </span>
+                      </div>
+
+                      <div
+                        className={cn(
+                          'mt-4 grid gap-2.5',
+                          activeFilter === 'all'
+                            ? 'grid-cols-1'
+                            : 'grid-cols-1 md:grid-cols-2'
+                        )}
+                      >
+                        {category.items.map((item) => (
+                          <div
+                            key={item.name}
+                            className="rounded-lg border border-border/60 bg-background/60 px-3.5 py-2.5 transition-colors hover:border-primary/35 hover:bg-background/90"
+                          >
+                            <div className="text-sm font-semibold text-foreground">
+                              {item.name}
+                            </div>
+                            <div className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                              {item.context}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                </motion.div>
+              )
+            })}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   )
