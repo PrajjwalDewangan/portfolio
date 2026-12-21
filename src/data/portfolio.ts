@@ -617,23 +617,19 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
   {
     id: 'languages',
     title: 'Languages',
-    subtitle: 'Core languages for backend services, data pipelines, and interactive UIs',
+    subtitle: 'Core languages for backend services, data pipelines, and ML systems',
     items: [
       { name: 'Python', context: 'FastAPI services, RAG pipelines, clinical rule engines, ML' },
       { name: 'SQL', context: 'Snowflake analytical queries, dbt dimensional modeling' },
-      { name: 'TypeScript', context: 'React frontends, typed API clients, SSE streaming UIs' },
-      { name: 'JavaScript', context: 'Interactive web interfaces and browser tooling' },
-      { name: 'HTML / CSS', context: 'Semantic layouts, Tailwind CSS v4, print-ready views' },
+      { name: 'HTML / CSS', context: 'Semantic layouts and print-ready views' },
     ],
   },
   {
     id: 'frameworks',
     title: 'Frameworks & Platforms',
-    subtitle: 'Backend APIs, analytics stacks, containers, and frontend frameworks',
+    subtitle: 'Backend APIs, analytics stacks, containers, and testing frameworks',
     items: [
       { name: 'FastAPI', context: 'Async REST & SSE streaming microservices' },
-      { name: 'React & Vite', context: 'Responsive dashboards, Story Decks, and portfolio apps' },
-      { name: 'Tailwind CSS & shadcn/ui', context: 'Accessible component primitives and design tokens' },
       { name: 'Streamlit', context: 'Rapid conversational BI & KPI analytics apps' },
       { name: 'dbt (Data Build Tool)', context: 'Staging → intermediate → mart SQL transformations' },
       { name: 'Snowflake & Cortex Analyst', context: 'Cloud warehousing and semantic NL-to-SQL' },

@@ -4,14 +4,12 @@ import {
   Check,
   Copy,
   Cpu,
-  Database,
   FileText,
   Github,
   Layers,
   Linkedin,
   Mail,
   Phone,
-  ShieldCheck,
   Sparkles,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -309,17 +307,6 @@ export function Hero({ onOpenResume }: HeroProps) {
                       </div>
                     )
                   })}
-                </div>
-
-                <div className="mt-4 flex items-center justify-between rounded-lg border border-border/60 bg-muted/35 px-3 py-2.5 text-[11px] font-mono text-muted-foreground">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Database className="size-3.5 text-primary" />
-                    Llama-3.1-8B • Groq
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-                    <ShieldCheck className="size-3.5" />
-                    0 Hallucinations
-                  </span>
                 </div>
               </div>
             </SpotlightCard>
