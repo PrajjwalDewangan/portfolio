@@ -26,24 +26,24 @@ interface HeroProps {
 }
 
 const TELEMETRY_NODES = [
-  { label: 'Multi-Query Reformulation', value: '3 variants', status: 'active' },
-  { label: 'ChromaDB Dense + BM25 Sparse', value: '13,800 chunks', status: 'active' },
-  { label: 'Reciprocal Rank Fusion (k=60)', value: '34 merged', status: 'active' },
-  { label: 'Cross-Encoder Reranker', value: '0.968 top-1', status: 'active' },
-  { label: 'LLM-as-a-Judge Faithfulness', value: '0.96 / 1.0', status: 'verified' },
+  { label: 'History-Aware Query Rewriter', value: '3 variants', status: 'active' },
+  { label: 'int8 NumPy + SQLite FTS5', value: '13,827 rows', status: 'active' },
+  { label: 'RRF (k=60) + Jaccard Dedup', value: 'top 15 pool', status: 'active' },
+  { label: 'Listwise Rerank + Neighbor ±1', value: 'top 5 chunks', status: 'active' },
+  { label: 'LLM-as-a-Judge Faithfulness', value: '4.06 / 5.0', status: 'verified' },
 ]
 
 const MARQUEE_ITEMS = [
   'HYBRID RAG PIPELINES',
-  'CHROMADB + BM25',
+  'INT8 NUMPY + SQLITE FTS5',
   'RECIPROCAL RANK FUSION',
-  'CROSS-ENCODER RERANKING',
+  'LISTWISE RERANKING',
   'LLM-AS-A-JUDGE EVALUATION',
   'CLINICAL BIOMARKER AI',
   'SNOWFLAKE CORTEX ANALYST',
   'DBT DATA MODELING',
-  'FASTAPI + DOCKER',
-  'LLAMA 3.1 • GROQ',
+  'FASTAPI SSE + DOCKER',
+  'GROQ • OLLAMA • GEMINI',
 ]
 
 export function Hero({ onOpenResume }: HeroProps) {

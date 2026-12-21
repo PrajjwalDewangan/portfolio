@@ -283,7 +283,7 @@ export function RagArchitecture() {
             <div className="flex items-center gap-3">
               <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
                 <Zap className="size-3.5 text-amber-500" />
-                Llama-3.1-8B-Instant &bull; Groq Engine
+                openai/gpt-oss-120b &bull; Groq SSE Engine
               </span>
               <Button
                 variant="secondary"
@@ -407,7 +407,7 @@ export function RagArchitecture() {
                     02-03 RRF Pool
                   </span>
                   <span className="sm:col-span-9 text-foreground/90">
-                    Dense ChromaDB ({selectedSim.denseCount}) + Sparse BM25 (
+                    Dense int8 NumPy ({selectedSim.denseCount}) + SQLite FTS5 (
                     {selectedSim.sparseCount}) &rarr;{' '}
                     <span className="text-primary font-semibold">
                       {selectedSim.mergedCount} unique merged chunks
@@ -428,7 +428,7 @@ export function RagArchitecture() {
                   <span className="sm:col-span-9 text-foreground/90">
                     {selectedSim.top1Source}{' '}
                     <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                      (Cross-Encoder: {selectedSim.crossEncoderScore.toFixed(3)})
+                      (Listwise Rerank: {selectedSim.crossEncoderScore.toFixed(3)})
                     </span>
                   </span>
                 </motion.div>

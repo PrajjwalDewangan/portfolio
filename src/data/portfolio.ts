@@ -120,9 +120,9 @@ export const NAV_LINKS = [
 
 export const METRICS: MetricItem[] = [
   {
-    value: '13,800+',
-    label: 'Chunks Indexed',
-    sublabel: 'Hybrid dense + sparse RAG corpus',
+    value: '13,827',
+    label: 'Passages Indexed',
+    sublabel: 'int8 NumPy + SQLite FTS5 corpus',
   },
   {
     value: '97.0%',
@@ -145,47 +145,47 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   {
     id: 'stage-1',
     num: '01',
-    title: 'Multi-Query Retrieval Expansion',
+    title: 'History-Aware Query Rewriting & Expansion',
     badge: 'Recall@5: 55.6% → 66.7%',
     description:
-      'Ancient and domain-specific corpora often suffer from vocabulary mismatch. Implemented zero-shot query reformulation using an LLM to generate 3 diverse search query variants, capturing multiple linguistic nuances and yielding an 11.1% absolute recall lift.',
-    tags: ['Prompt Engineering', 'Query Reformulation', 'Synonym Expansion'],
+      'Rewrites multi-turn follow-ups into standalone queries using Groq gpt-oss-20b, generates 2 KMG-aware epithet variants (e.g., Arjuna/Dhananjaya/Partha), and detects structural Parva queries—lifting Recall@5 by +11.1%.',
+    tags: ['Query Rewriting', 'KMG Epithet Expansion', 'Stateless Sessions'],
   },
   {
     id: 'stage-2',
     num: '02',
-    title: 'Concurrent Hybrid Retrieval (Dense + Sparse)',
-    badge: 'ChromaDB + BM25',
+    title: 'Concurrent Hybrid Search (int8 NumPy + SQLite FTS5)',
+    badge: '~35 MB Index • ~90 MB RAM',
     description:
-      'Executes dual retrieval in parallel: Dense semantic vector search using ChromaDB (384-dimensional embeddings persisted with Git LFS) and Sparse lexical search using BM25. Dense search captures conceptual intent while BM25 guarantees precision for exact character names and technical terms.',
-    tags: ['ChromaDB', 'BM25', 'Git LFS Storage', '13,800 Chunks'],
+      'Runs parallel async search over an in-process int8-quantized 768-dim NumPy matrix (10.18 MB, 99.60% Top-5 overlap vs. float32 in ~34 ms) and SQLite FTS5 (24.6 MB, Porter stemming, <5 ms startup), cutting memory >95% from v1.',
+    tags: ['int8 Quantized NumPy', 'SQLite FTS5', 'HF Inference API', 'Zero PyTorch'],
   },
   {
     id: 'stage-3',
     num: '03',
-    title: 'Reciprocal Rank Fusion (RRF)',
-    badge: 'k = 60 constant',
+    title: 'Reciprocal Rank Fusion (RRF) & Jaccard Dedup',
+    badge: 'k = 60 • Jaccard > 0.78',
     description:
-      'Merges raw candidate rankings from both retrieval systems without arbitrary score scale normalization bias. Evaluates combined rank using the RRF score formula, surfacing chunks that demonstrate strong relevance across both lexical and semantic branches.',
-    tags: ['Rank Fusion Algorithm', 'Zero Normalization Bias', 'Candidate Pool: ~35 Chunks'],
+      'Merges dense semantic and sparse FTS5 rankings without score-scale normalization bias using RRF (k=60), then filters near-duplicate passages (Jaccard > 0.78) to maximize context diversity.',
+    tags: ['Rank Fusion (k=60)', 'Jaccard Deduplication', 'Top-15 Candidate Pool'],
   },
   {
     id: 'stage-4',
     num: '04',
-    title: 'Cross-Encoder Deep Reranking',
-    badge: 'Transformer Cross-Attention',
+    title: 'Listwise Reranking & Neighbor Expansion',
+    badge: 'Top-15 → Top-5 + Neighbor ±1',
     description:
-      'Passes the fused candidate pool through a dedicated cross-encoder transformer model. Full cross-attention between user query and document text eliminates false positives and isolates the top-5 highest-relevance contexts for prompt injection.',
-    tags: ['Cross-Encoder', 'Cross-Attention', 'Top-5 Context Selection'],
+      'Jointly ranks the top-15 RRF candidates down to top-5 via a zero-PyTorch Groq listwise reranker, expands short top-2 hits with adjacent chunks (chunk_index ± 1), and injects the 18-Parva summary table.',
+    tags: ['Listwise Reranker', 'Neighbor Expansion', '18-Parva Metadata'],
   },
   {
     id: 'stage-5',
     num: '05',
-    title: 'Dual LLM-as-a-Judge Evaluation Harness',
-    badge: 'eval_retrieval.py • eval_generation.py',
+    title: 'SSE Streaming & Dual LLM-as-a-Judge Eval',
+    badge: '4.06/5 Faithfulness • 4.11/5 Relevance',
     description:
-      'Created automated continuous evaluation pipelines to systematically score generation quality. Measures exact retrieval recall alongside Faithfulness (verifying grounding against retrieved source chunks) and Answer Relevance, successfully detecting and resolving hallucinated generation.',
-    tags: ['LLM-as-a-Judge', 'Faithfulness Scoring', 'Hallucination Prevention'],
+      'Streams grounded answers over FastAPI SSE with openai/gpt-oss-120b (automatic 429 fallback to gpt-oss-20b → qwen3.8-27b) and clickable [Parva, Section] citations, benchmarked via eval_retrieval.py & eval_generation.py.',
+    tags: ['FastAPI SSE', 'gpt-oss-120b', 'LLM-as-a-Judge', 'Inline Citations'],
   },
 ]
 
@@ -255,49 +255,49 @@ export const RAG_SIMULATIONS: RagSimulationCase[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'mahabharata-rag',
-    title: 'Mahabharata Hybrid RAG Chatbot',
+    title: 'Mahabharata RAG — Serverless Hybrid Explorer',
     category: 'RAG & LLMs',
-    date: 'Jun 2026 – Jul 2026',
-    highlightMetric: 'Recall@5: 66.7% (+11.1%) • Live App',
+    date: 'Jun 2026 – Dec 2026',
+    highlightMetric: '~90 MB Serverless • 99.6% int8 Overlap • Live App',
     challenge:
-      'Querying 13,800+ chunks of an 18-parva ancient epic breaks standard vector search: archaic names, synonyms, and multi-chapter narratives cause vocabulary mismatch and hallucinations.',
+      'Querying 13,827 passages of the 18-parva Kisari Mohan Ganguli translation breaks naive vector search due to archaic epithets, while v1’s monolithic PyTorch + ChromaDB Docker container (~2 GB RAM) could not run on fast serverless infrastructure.',
     summary:
-      'A conversational Q&A system built to query the complete 18-parva historical epic (13,800+ chunks) with natural language, combining hybrid dense + sparse search, query expansion, cross-encoder reranking, and automated LLM-as-a-Judge evaluation.',
+      'Re-architected a grounded RAG explorer over the full 18-parva Mahabharata (~13,827 passages) from a ~2 GB PyTorch container into a ~90 MB zero-PyTorch Vercel Serverless system with int8 quantized vector search, SQLite FTS5, SSE streaming, clickable inline citations, and a Full Section Reader.',
     keyMetrics: [
-      { label: 'Indexed Corpus', value: '13,800+ chunks' },
-      { label: 'Recall@5 Lift', value: '55.6% → 66.7%' },
-      { label: 'Retrieval Fusion', value: 'ChromaDB + BM25' },
-      { label: 'Deployment', value: 'Vercel + HF Spaces' },
+      { label: 'Indexed Corpus', value: '13,827 passages' },
+      { label: 'Memory Cut', value: '~2 GB → ~90 MB' },
+      { label: 'int8 Accuracy', value: '99.60% Top-5 overlap' },
+      { label: 'Eval (Judge)', value: '4.06/5 Faithfulness' },
     ],
     bullets: [
       {
-        label: 'Hybrid Retrieval Engine',
-        text: 'Fuses dense semantic vector search (ChromaDB, Git LFS) with sparse lexical search (BM25) via Reciprocal Rank Fusion (RRF), refined by a cross-encoder reranker.',
+        label: 'Zero-PyTorch Hybrid Index (~35 MB)',
+        text: 'Replaced ChromaDB + rank_bm25 with an in-process int8-quantized 768-dim NumPy matrix (10.18 MB, ~34 ms search, 0.00175 max cosine error) + HF Inference API embeddings and SQLite FTS5 (24.6 MB, Porter stemming, <5 ms startup).',
+      },
+      {
+        label: 'Query Rewriting, RRF & Listwise Reranking',
+        text: 'Added history-aware query rewriting with 2 KMG epithet variants (Recall@5: 55.6% → 66.7%), RRF (k=60) + Jaccard deduplication (>0.78), Groq listwise reranking (top 15 → 5), and neighbor chunk expansion (chunk_index ± 1).',
+      },
+      {
+        label: 'SSE Streaming & Interactive Reader UI',
+        text: 'Built a stateless FastAPI backend streaming openai/gpt-oss-120b (with gpt-oss-20b → qwen3.8-27b 429 fallback) to a React + TypeScript + shadcn/ui frontend featuring clickable [Parva, Section] citations, Full Section Reader modal, and 18-Parva filter.',
       },
       {
         label: 'Dual Evaluation Harness',
-        text: 'Built custom benchmarks (eval_retrieval.py & eval_generation.py) using LLM-as-a-Judge to score faithfulness and answer relevance, catching and resolving hallucinated outputs.',
-      },
-      {
-        label: 'Multi-Query Expansion',
-        text: 'Integrated zero-shot LLM query reformulation to generate 3 search variants per question, lifting Recall@5 from 55.6% to 66.7%.',
-      },
-      {
-        label: 'Production Deployment',
-        text: 'Implemented history-aware prompting for Llama-3.1-8B-Instant (Groq/Ollama), containerized with FastAPI + Docker on Hugging Face Spaces with a live Vercel frontend.',
+        text: 'Benchmarked on a 19-query curated test set via eval_retrieval.py and eval_generation.py, achieving 66.7% Recall@5, 4.06/5 Faithfulness, and 4.11/5 Answer Relevance.',
       },
     ],
     outcome:
-      'Lifted Recall@5 by +11.1% absolute and shipped a live web interface delivering grounded, parva-cited answers with 0.95+ Judge faithfulness.',
+      'Cut runtime memory by >95% (~2 GB → ~90 MB) for sub-second serverless cold starts on Vercel while maintaining 99.60% Top-5 retrieval overlap and grounded inline citations.',
     tags: [
       'Python',
-      'ChromaDB',
-      'BM25',
-      'RRF',
-      'Cross-Encoder',
-      'LLM-as-a-Judge',
       'FastAPI',
-      'Docker',
+      'SQLite FTS5',
+      'NumPy int8',
+      'RRF',
+      'Listwise Reranker',
+      'SSE Streaming',
+      'Groq',
       'Vercel',
     ],
     liveLink: {
@@ -644,10 +644,10 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     subtitle: 'LLM SDKs, retrieval stores, rerankers, and deep learning architectures',
     items: [
       { name: 'Google GenAI SDK (Gemini)', context: 'Structured JSON outputs, fallback routing, interactions' },
-      { name: 'Llama 3.1 / Groq / Ollama', context: 'Low-latency hosted & zero-cost local open-weight inference' },
-      { name: 'ChromaDB', context: '384-dim dense vector indexing and semantic search' },
-      { name: 'BM25 Sparse Search', context: 'Exact lexical matching for names & domain terminology' },
-      { name: 'Cross-Encoder Rerankers', context: 'Deep query-document cross-attention top-k selection' },
+      { name: 'Groq (gpt-oss-120b) / Ollama', context: 'SSE streaming inference, fallback chains & local Llama 3' },
+      { name: 'NumPy int8 & ChromaDB', context: 'Quantized 768-dim vector search (99.6% overlap) & vector stores' },
+      { name: 'SQLite FTS5 & BM25', context: 'Porter-stemmed lexical search (<5 ms startup) & exact matching' },
+      { name: 'Listwise & Cross-Encoder Rerankers', context: 'Zero-PyTorch Groq listwise ranking & cross-attention scoring' },
       { name: 'CNN & LSTM Hybrids', context: 'Spatial + temporal deep learning (95.38% OSA detection)' },
       { name: 'Hugging Face Spaces & Vercel', context: 'Cloud hosting for ML backends and web frontends' },
     ],
